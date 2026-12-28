@@ -1,0 +1,391 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "@rainbow-me/rainbowkit/styles.css";
+
+:root {
+  color-scheme: dark;
+  --base:      #F0B90B;
+  --base-deep: #C99A08;
+  --small:     #F7D24B;
+  --cool:      #4B85FF;
+  --glow:      rgba(240,185,11,.45);
+  --fg:        #ECEFF3;
+  --fg-dim:    #8B94A1;
+  --fg-faint:  #555D6A;
+  --bg:        #08090B;
+  --bg-2:      #0C0E12;
+  --panel:     #0F1217;
+  --line:      #1A1E25;
+  --line-2:    #262B34;
+}
+
+html, body {
+  background: #08090B;
+  color: #ECEFF3;
+  min-height: 100%;
+  font-feature-settings: "ss01" on, "calt" off, "tnum" on, "zero" on;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* ── Engineering grid background — subtle, present across the whole page ── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.022) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(120% 120% at 70% 30%, #000 35%, transparent 100%);
+          mask-image: radial-gradient(120% 120% at 70% 30%, #000 35%, transparent 100%);
+  z-index: 0;
+}
+
+main, header, footer { position: relative; z-index: 1; }
+
+@layer components {
+
+  /* ── Surface primitives ──────────────────────────────────────────── */
+  .panel {
+    @apply border border-border bg-surface rounded-xl;
+  }
+  .panel-elevated {
+    @apply border border-border bg-surface-elevated rounded-xl;
+  }
+  .panel-hover {
+    @apply transition-colors duration-150 hover:border-border-active;
+  }
+
+  /* ── Typography helpers ──────────────────────────────────────────── */
+  .mono { @apply font-mono tabular-nums; }
+  .num  { @apply font-mono tabular-nums tracking-tight; }
+  .display { @apply font-display tracking-tight; font-weight: 600; }
+
+  .label {
+    @apply text-[10px] uppercase tracking-wider text-text-secondary;
+  }
+  .label-strong {
+    @apply text-[10px] uppercase tracking-wider text-text;
+  }
+  .kbd {
+    @apply px-1 py-px text-[10px] border border-border bg-surface-elevated rounded-sm text-text-secondary;
+  }
+
+  /* ── Dividers ────────────────────────────────────────────────────── */
+  .divider {
+    @apply border-t border-dashed border-border;
+  }
+  .row-divider {
+    @apply border-b border-dashed border-border/70;
+  }
+  /* Hairline 1px vertical divider with gradient (brand kit) */
+  .hairline-y {
+    @apply w-px h-12;
+    background: linear-gradient(to bottom, transparent, #262B34, transparent);
+  }
+
+  /* ── Wordmark (dual + curve) ─────────────────────────────────────── */
+  .wm {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .wm .dual  { color: #ECEFF3; }
+  .wm .curve { color: #F0B90B; }
+
+  /* ── Tags / pills (brand kit) ───────────────────────────────────── */
+  .tag {
+    @apply inline-flex items-center text-[11px] uppercase;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-weight: 500;
+    letter-spacing: 0.34em;
+    color: #555D6A;
+  }
+  .pill {
+    @apply inline-flex items-center border rounded-full px-3 py-1 text-[11px];
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    border-color: #262B34;
+    color: #8B94A1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* ── Section number markers (brand kit) ─────────────────────────── */
+  .sec-num {
+    @apply font-mono text-[13px];
+    color: #F0B90B;
+    letter-spacing: 0.1em;
+  }
+  .sec-title {
+    @apply font-display tracking-tight;
+    font-weight: 600;
+    color: #ECEFF3;
+  }
+
+  /* ── Section header for marketing blocks ─────────────────────────── */
+  .section-h {
+    @apply flex items-baseline gap-3 text-xs uppercase tracking-wider text-text-secondary;
+  }
+  .section-rule {
+    @apply flex-1 border-t border-border;
+  }
+
+  /* ── Buttons — bracket style (legacy) ────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 text-xs uppercase tracking-wider
+           border border-border bg-surface
+           transition-colors duration-100
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn:hover:not(:disabled) {
+    @apply bg-surface-elevated border-border-active text-text;
+  }
+  .btn-primary {
+    @apply btn text-text;
+    border-color: rgba(240, 185, 11, 0.55);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: rgba(240, 185, 11, 0.08);
+    border-color: rgba(240, 185, 11, 1);
+  }
+  .btn-secondary { @apply btn text-text; }
+  .btn-danger    { @apply btn text-danger; border-color: rgba(239, 68, 68, 0.5); }
+  .btn-ghost     { @apply btn border-transparent bg-transparent; }
+
+  /* ── Status badges ────────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-1.5 py-0.5
+           text-[10px] uppercase tracking-wider
+           border border-border bg-surface;
+  }
+  .badge-neutral { @apply badge text-text-secondary; }
+  .badge-ok      { @apply badge; color: #F7D24B; border-color: rgba(240, 185, 11, 0.5); }
+  .badge-warn    { @apply badge text-warn; border-color: rgba(245, 158, 11, 0.45); }
+  .badge-danger  { @apply badge text-danger; border-color: rgba(239, 68, 68, 0.5); }
+  .badge-small   { @apply badge; color: #F7D24B; border-color: rgba(240, 185, 11, 0.55); }
+  .badge-large   { @apply badge; color: #4B85FF; border-color: rgba(75, 133, 255, 0.55); }
+
+  /* ── Progress meters — segmented ─────────────────────────────────── */
+  .meter {
+    @apply h-2 border border-border bg-surface rounded-sm;
+    background-image: repeating-linear-gradient(
+      to right,
+      rgba(255,255,255,0.04) 0 4px,
+      transparent 4px 8px
+    );
+  }
+  .meter > .fill {
+    @apply h-full transition-[width] duration-300;
+  }
+
+  /* ── Skeleton ────────────────────────────────────────────────────── */
+  .skeleton {
+    @apply inline-block bg-border align-baseline rounded-sm;
+    background-image: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 1.8s linear infinite;
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* ── Mono table ──────────────────────────────────────────────────── */
+  .data-table {
+    @apply w-full text-xs;
+  }
+  .data-table thead th {
+    @apply px-3 py-2 text-left text-[10px] uppercase tracking-wider text-text-secondary
+           border-b border-border;
+  }
+  .data-table tbody td {
+    @apply px-3 py-2 border-b border-border/40;
+  }
+  .data-table tbody tr:hover td {
+    @apply bg-surface-elevated/60;
+  }
+  .data-table tbody tr.is-me td {
+    background: rgba(240, 185, 11, 0.06);
+  }
+
+  /* ── Blinking caret ──────────────────────────────────────────────── */
+  .caret::after {
+    content: "▮";
+    color: #F0B90B;
+    @apply animate-blink ml-0.5;
+  }
+
+  /* ── Connect-wallet CTA — base blue outlined ─────────────────────── */
+  .cta-connect {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5
+           text-xs font-mono uppercase tracking-wider
+           bg-transparent border rounded-md;
+    color: #F7D24B;
+    border-color: rgba(240, 185, 11, 0.5);
+    transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+  .cta-connect:hover {
+    background: rgba(240, 185, 11, 0.08);
+    border-color: #F0B90B;
+    color: #ECEFF3;
+  }
+  .cta-connect--warn {
+    color: #f59e0b;
+    border-color: rgba(245, 158, 11, 0.55);
+  }
+  .cta-connect--warn:hover {
+    background: rgba(245, 158, 11, 0.08);
+    border-color: rgba(245, 158, 11, 1);
+  }
+
+  /* ── Primary CTA — solid Base Blue block ─────────────────────────── */
+  .cta-buy {
+    @apply inline-flex items-center gap-2 px-5 py-3
+           text-xs font-mono uppercase tracking-wider
+           border rounded-md;
+    color: #ECEFF3;
+    background: #F0B90B;
+    border-color: #F0B90B;
+    transition: background 120ms ease, color 120ms ease, transform 80ms ease, box-shadow 120ms ease;
+    box-shadow: 0 0 0 0 rgba(240, 185, 11, 0);
+  }
+  .cta-buy:hover {
+    background: #C99A08;
+    border-color: #C99A08;
+    box-shadow: 0 0 24px -4px rgba(240, 185, 11, 0.55);
+  }
+  .cta-buy:active { transform: translateY(1px); }
+
+  .cta-buy--lg {
+    @apply px-7 py-4 text-sm;
+  }
+
+  /* Ghost variant — outlined */
+  .cta-buy--ghost {
+    background: transparent;
+    color: #F7D24B;
+    border-color: rgba(240, 185, 11, 0.55);
+    box-shadow: none;
+  }
+  .cta-buy--ghost:hover {
+    background: rgba(240, 185, 11, 0.06);
+    border-color: #F0B90B;
+    color: #ECEFF3;
+  }
+
+  /* ── Eyebrow box (brand kit style — pill-style with dot) ────────── */
+  .eyebrow-box {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 border rounded-full;
+    color: #F7D24B;
+    border-color: rgba(240, 185, 11, 0.5);
+    font: 500 11px/1 "JetBrains Mono", ui-monospace, monospace;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .eyebrow-box::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: #F0B90B;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #F0B90B;
+  }
+
+  /* ── Eyebrow numbered (brand kit) — "01 · Title" style ─────────── */
+  .eyebrow-num {
+    @apply inline-flex items-baseline gap-3;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: #F0B90B;
+  }
+
+  /* ── Eyebrow dash (kept for backwards compat) ───────────────────── */
+  .eyebrow-dash {
+    @apply inline-flex items-center gap-3;
+    font: 500 12px/1 "JetBrains Mono", ui-monospace, monospace;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #F0B90B;
+  }
+  .eyebrow-dash::before {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: #F0B90B;
+  }
+
+  /* ── Marketing display titles — Space Grotesk ───────────────────── */
+  .mkt-title {
+    @apply font-display tracking-tight text-text;
+    font-weight: 600;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.1;
+  }
+  .mkt-title-sm {
+    @apply font-display tracking-tight text-text;
+    font-weight: 600;
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.15;
+  }
+  .mkt-title-lg {
+    @apply font-display tracking-tight text-text;
+    font-weight: 600;
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.05;
+  }
+
+  /* ── Step number ─────────────────────────────────────────────────── */
+  .step-num {
+    @apply inline-flex items-center justify-center w-7 h-7 border border-border
+           text-text-muted text-xs mono rounded-md;
+  }
+
+  /* ── Input ───────────────────────────────────────────────────────── */
+  .input {
+    @apply w-full bg-bg border border-border px-3 py-2 text-sm font-mono rounded-md
+           outline-none placeholder:text-text-muted
+           focus:border-base;
+  }
+  textarea.input { @apply min-h-[80px]; }
+
+  /* ── Corner brackets (brand kit icon tile style) ────────────────── */
+  .corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid #555D6A;
+    opacity: 0.5;
+  }
+  .corner.tl { top: 12px; left: 12px; border-right: 0; border-bottom: 0; }
+  .corner.tr { top: 12px; right: 12px; border-left: 0; border-bottom: 0; }
+  .corner.bl { bottom: 12px; left: 12px; border-right: 0; border-top: 0; }
+  .corner.br { bottom: 12px; right: 12px; border-left: 0; border-top: 0; }
+}
+
+/* RainbowKit overrides — Base blue */
+[data-rk] {
+  --rk-colors-accentColor: #F0B90B !important;
+  --rk-colors-accentColorForeground: #ECEFF3 !important;
+  --rk-radii-connectButton: 8px !important;
+  --rk-radii-modal: 12px !important;
+  --rk-fonts-body: "JetBrains Mono", ui-monospace, monospace !important;
+}
+
+/* Focus rings */
+*:focus-visible {
+  outline: 1px solid #F0B90B;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #08090B; }
+::-webkit-scrollbar-thumb { background: #1A1E25; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #262B34; }
